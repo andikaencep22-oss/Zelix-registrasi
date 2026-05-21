@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join WhatsApp - ZELIX-CORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Varela+Round&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            /* Latar belakang hutan berkabut mirip referensi */
+            background: url('background.png') center/cover no-repeat;
+            background-color: #1a2421; /* Fallback color */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Styling Judul Utama (Efek Teks 3D Transparan) */
+        .main-title {
+            font-size: clamp(4rem, 10vw, 7rem);
+            font-family: 'Arial Black', Impact, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transform: scaleY(1.3); /* Membuat teks lebih tinggi / memanjang ke atas */
+            margin-bottom: 5px;
+            
+            /* Efek Plastik/Kaca 3D */
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.7);
+            background: linear-gradient(to bottom, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.1) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: drop-shadow(0px 8px 10px rgba(0,0,0,0.4));
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            margin-bottom: 80px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Styling Tombol Liquid OS (Glassmorphism) */
+        .join-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            padding: 8px 30px 8px 8px;
+            border-radius: 60px;
+            
+            /* Efek Kaca (Glass/Liquid) */
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            overflow: hidden; /* Untuk membatasi gelembung di dalam area tombol */
+            
+            /* Animasi masuk */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation-delay: 0.3s;
+        }
+
+        .join-btn:hover {
+            transform: scale(1.05) translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Avatar Spiderman */
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        /* Teks Glow Bersinar */
+        .btn-text {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+            z-index: 2;
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            color: #ffffff;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 1s;
+        }
+
+        /* Styling Gelembung */
+        .bubble {
+            position: absolute;
+            bottom: -20px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+            border-radius: 50%;
+            box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+            animation: rise linear forwards;
+            z-index: 1;
+        }
+
+        /* Keyframes Animasi */
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 0.9; }
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Overlay gelap untuk efek moody hutan */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(16, 26, 22, 0.3) 0%, rgba(16, 26, 22, 0.7) 100%);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="title-container">
+            <h1 class="main-title">ZELIX-CORE</h1>
+            <p class="subtitle">by Hamdiz</p>
+        </div>
+
+        <a href="https://chat.whatsapp.com/JQlMF2RJ54V0o0bjmu6g5r" target="_blank" class="join-btn" id="joinBtn">
+            <img src="https://i.pinimg.com/736x/8f/c9/29/8fc9292a832f913dffb7c7dbf8c44249.jpg" alt="Spiderman Avatar" class="avatar">
+            <span class="btn-text">Join WhatsApp</span>
+        </a>
+
+        <p class="footer-text">join my grup in WhatsApp guys</p>
+    </div>
+
+    <script>
+        // Efek Gelembung (Bubbles) saat tombol muncul dan di-hover
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('joinBtn');
+
+            function createBubble() {
+                const bubble = document.createElement('span');
+                bubble.classList.add('bubble');
+                
+                // Ukuran acak untuk gelembung (antara 10px - 25px)
+                const size = Math.random() * 15 + 10;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                // Posisi X acak di dalam tombol
+                bubble.style.left = `${Math.random() * 90 + 5}%`;
+                
+                // Durasi animasi acak (1s - 2.5s)
+                const duration = Math.random() * 1.5 + 1;
+                bubble.style.animationDuration = `${duration}s`;
+
+                btn.appendChild(bubble);
+
+                // Hapus gelembung dari DOM setelah animasi selesai
+                setTimeout(() => {
+                    bubble.remove();
+                }, duration * 1000);
+            }
+
+            // Memunculkan gelembung awal setelah animasi tombol popIn selesai
+            setTimeout(() => {
+                for(let i = 0; i < 15; i++) {
+                    setTimeout(createBubble, i * 100);
+                }
+            }, 800);
+
+            // Menambahkan efek gelembung terus-menerus saat tombol di-hover
+            let hoverInterval;
+            btn.addEventListener('mouseenter', () => {
+                hoverInterval = setInterval(createBubble, 150);
+            });
+            btn.addEventListener('mouseleave', () => {
+                clearInterval(hoverInterval);
+            });
+        });
+    </script>
+</body>
+</html>
